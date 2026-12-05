@@ -1,0 +1,22 @@
+<div class="shell">
+  <aside class="sidebar" [class.open]="open()">
+    <div class="brand"><span class="logo">🛒</span> نظام الكاشير</div>
+    @for (l of links; track l.path) {
+      <a class="nav-link" [routerLink]="l.path" routerLinkActive="active">
+        <span class="ico">{{ l.ico }}</span> {{ l.label }}
+      </a>
+    }
+    <div class="spacer"></div>
+    <div class="demo-note">نسخة تجريبية ببيانات وهمية. التعديلات تُحفظ في متصفحك فقط.</div>
+  </aside>
+  <div class="scrim" [class.show]="open()" (click)="open.set(false)"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" (click)="open.set(true)" aria-label="القائمة">☰</button>
+      <h1>{{ title() }}</h1>
+      <span class="row small muted"><span class="avatar">ك</span> كاشير تجريبي</span>
+    </header>
+    <main class="page"><router-outlet /></main>
+  </div>
+</div>
+<sync-badge />
