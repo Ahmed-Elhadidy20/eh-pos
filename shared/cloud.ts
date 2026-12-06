@@ -58,6 +58,9 @@ export class CloudSync {
 
   private async pull() {
     try {
+      // The security rules require a signed-in user for reads too. Anonymous sign-in keeps
+      // the demo open to a visitor without an account, and keeps writes working.
+      if (!auth.currentUser) await withTimeout(signInAnonymously(auth), 9000);
       const keys = Object.keys(this.sigs);
       const results = await withTimeout(Promise.all(keys.map((k) => getDocs(collection(db, this.col(k))))), 9000);
       const total = results.reduce((n, r) => n + r.size, 0);
